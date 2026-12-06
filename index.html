@@ -3,7 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Julian Gómez · Publicista</title>
+<title>Julian Gómez | Diseñador gráfico y Community Manager en Armenia, Quindío</title>
+<meta name="description" content="Publicista y diseñador gráfico en Armenia, Quindío. Diseño de marca, fotografía, producción audiovisual, manejo de redes sociales y campañas de Meta Ads para negocios del Eje Cafetero.">
+<link rel="canonical" href="https://jldesignco.vercel.app/">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Julian Alberto Gómez Londoño">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="Julian Gómez · Portafolio">
+<meta property="og:url" content="https://jldesignco.vercel.app/">
+<meta property="og:title" content="Julian Gómez | Diseñador gráfico y Community Manager">
+<meta property="og:description" content="Diseño de marca, fotografía, video, redes sociales y Meta Ads en Armenia, Quindío. Mira mi portafolio.">
+<meta property="og:image" content="https://jldesignco.vercel.app/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Julian Gómez, publicista y diseñador gráfico en Armenia, Quindío">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jldesignco.vercel.app/img/og-image.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "JL Design · Julian Gómez",
+  "url": "https://jldesignco.vercel.app/",
+  "image": "https://jldesignco.vercel.app/img/og-image.jpg",
+  "logo": "https://jldesignco.vercel.app/img/apple-touch-icon.png",
+  "email": "julian-329@hotmail.com",
+  "telephone": "+57 312 222 4294",
+  "address": {"@type": "PostalAddress", "addressLocality": "Armenia", "addressRegion": "Quindío", "addressCountry": "CO"},
+  "areaServed": ["Armenia", "Quindío", "Eje Cafetero", "Colombia"],
+  "sameAs": ["https://wa.me/573122224294"],
+  "founder": {
+    "@type": "Person",
+    "name": "Julian Alberto Gómez Londoño",
+    "jobTitle": "Publicista, diseñador gráfico y community manager",
+    "alumniOf": {"@type": "CollegeOrUniversity", "name": "Institución Universitaria EAM"}
+  },
+  "knowsAbout": ["Diseño gráfico", "Identidad de marca", "Fotografía", "Producción audiovisual", "Community management", "Meta Ads"]
+}
+</script>
+<!-- Vercel Web Analytics: visitas, país, de dónde llegan y dispositivo (se activa en vercel.com > proyecto > Analytics) -->
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,500;1,600&display=swap" rel="stylesheet">
 <style>
@@ -195,9 +239,9 @@ a{color:inherit}
    <p class="kicker">Sobre mí</p>
    <p class="lead">Soy egresado de la <b>Institución Universitaria EAM</b>. Me caracterizo por ser una persona <b>responsable, honesta y creativa</b>, con experiencia en diseño gráfico, producción audiovisual y marketing digital. Me apasionan la fotografía y la creación de contenido visual, y me enfoco en desarrollar soluciones creativas que aporten valor a las marcas.</p>
    <div class="chips">
-    <div class="chip"><strong data-count="6">0</strong><span>marcas creadas</span></div>
-    <div class="chip"><strong data-count="6">0</strong><span>empresas y clientes</span></div>
-    <div class="chip"><strong data-count="4">0</strong><span>líneas de servicio</span></div>
+    <div class="chip"><strong data-count="6">6</strong><span>marcas creadas</span></div>
+    <div class="chip"><strong data-count="6">6</strong><span>empresas y clientes</span></div>
+    <div class="chip"><strong data-count="4">4</strong><span>líneas de servicio</span></div>
    </div>
    <div class="soft">
     <small>Software que domino</small>
@@ -740,7 +784,7 @@ document.querySelectorAll('.cat').forEach(c=>cio.observe(c));
 /* revelado al hacer scroll + contadores */
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;en.target.classList.add('in');io.unobserve(en.target);}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-const co=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target,n=+el.dataset.count;let k=0;
+const co=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target,n=+el.dataset.count;let k=0;el.textContent=0;
  const t=setInterval(()=>{el.textContent=++k;if(k>=n)clearInterval(t);},120);co.unobserve(el);}),{threshold:.6});
 document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
 
