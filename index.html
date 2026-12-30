@@ -275,7 +275,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
    <p class="lead">Soy egresado de la <b>Institución Universitaria EAM</b>. Me caracterizo por ser una persona <b>responsable, honesta y creativa</b>, con experiencia en diseño gráfico, producción audiovisual y marketing digital. Me apasionan la fotografía y la creación de contenido visual, y me enfoco en desarrollar soluciones creativas que aporten valor a las marcas.</p>
    <div class="chips">
     <div class="chip"><strong data-count="6">6</strong><span>marcas creadas</span></div>
-    <div class="chip"><strong data-count="6">6</strong><span>empresas y clientes</span></div>
+    <div class="chip"><strong data-count="8">8</strong><span>empresas y clientes</span></div>
     <div class="chip"><strong data-count="4">4</strong><span>líneas de servicio</span></div>
    </div>
    <div class="soft">
@@ -514,17 +514,16 @@ dialog#plb .x{position:fixed;top:14px;right:14px;width:48px;height:48px;border-r
 .mini:hover{transform:translateY(-6px) scale(1.02)}
 .mini img,.mini video{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 .mini.v916{aspect-ratio:9/16}.mini.v45{aspect-ratio:4/5}.mini.v11{aspect-ratio:1}
-/* banners e impresos recientes */
-.bn2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,36px);max-width:980px;margin:clamp(26px,4vw,48px) auto 30px}
-.bn2 .win{width:100%;border:0;padding:0;cursor:zoom-in;transition:transform .35s}
-.bn2 .win:hover,.prn button:hover{transform:translateY(-6px)}
-.bn2 .win img{aspect-ratio:6/5}
+/* posts en columnas escalonadas */
+.pcol{display:grid;gap:16px;align-content:start;min-width:0}
+@media(max-width:520px){#mn-po{align-items:center}#mn-po .pcol{display:contents}#mn-po .v45{order:-1}}
+/* impresos */
+.prn button:hover{transform:translateY(-6px)}
 .prn{display:grid;grid-template-columns:2fr 1fr 1fr;gap:clamp(14px,2vw,24px);margin-bottom:30px}
 .prn figure{margin:0;min-width:0}
 .prn button{display:block;width:100%;padding:0;border:0;background:#111;border-radius:6px;overflow:hidden;cursor:zoom-in;box-shadow:0 30px 50px -24px rgba(0,0,0,.85);transition:transform .35s}
 .prn img{display:block;width:100%;height:auto}
 @media(max-width:760px){.prn{grid-template-columns:1fr 1fr}.prn figure:first-child{grid-column:1/-1}}
-@media(max-width:560px){.bn2{grid-template-columns:1fr}}
 .mini video{position:absolute;inset:0;opacity:0;transition:opacity .3s}
 .mini.playing video{opacity:1}
 .mini .tag{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;align-items:center;color:#fff;font:600 11px Montserrat,sans-serif;text-shadow:0 1px 3px rgba(0,0,0,.7)}
@@ -543,8 +542,16 @@ dialog#plb .x{position:fixed;top:14px;right:14px;width:48px;height:48px;border-r
 .prof .pg{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px}
 .prof .pg img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;display:block}
 /* banners */
-.bnshow{position:relative;aspect-ratio:5/3;max-height:600px;margin:0 auto}
-.bnshow .sc-in{position:absolute;left:50%;top:50%;width:1000px;height:600px;transform:translate(-50%,-50%) scale(var(--sc,1))}
+.bnshow{position:relative;aspect-ratio:1000/800;max-height:860px;margin:0 auto 24px}
+.bnshow .sc-in{position:absolute;left:50%;top:50%;width:1000px;height:800px;transform:translate(-50%,-50%) scale(var(--sc,1))}
+.bnshow button{display:block;width:100%;padding:0;border:0;text-align:left;cursor:zoom-in}
+.bnshow .lap button{background:none}
+.bnshow .fl{transition:scale .35s}.bnshow .fl:hover{scale:1.03;z-index:9}
+.bnshow .w65 img{aspect-ratio:6/5}
+.b1{left:215px;top:290px;width:560px}.b2{left:10px;top:40px;width:410px;transform:rotate(-3deg)}.b3{left:20px;top:535px;width:330px;transform:rotate(3deg)}
+.b4{left:470px;top:10px;width:400px;transform:rotate(2.5deg)}.b5{left:610px;top:395px;width:380px;transform:rotate(-2.5deg)}
+@media(max-width:600px){.bnshow{aspect-ratio:640/960}.bnshow .sc-in{width:640px;height:960px}
+.b1{left:60px;top:345px;width:500px}.b2{left:4px;top:30px;width:370px}.b3{left:6px;top:690px;width:310px}.b4{left:275px;top:110px;width:355px}.b5{left:272px;top:590px;width:360px}}
 @media(max-width:860px){.show,.show.rev{grid-template-columns:1fr}.show.rev .feat{order:0}.minis.c2{max-width:none}.feat .ph{width:240px}}
 @media(max-width:520px){.minis.c3{grid-template-columns:repeat(2,minmax(0,1fr))}.pjump{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.pjump::-webkit-scrollbar{display:none}.pjump a{flex:none;padding:0 16px;font-size:14px}}
 </style>
@@ -566,7 +573,6 @@ dialog#plb .x{position:fixed;top:14px;right:14px;width:48px;height:48px;border-r
   <div class="cat" id="cat-bn">
    <div class="cath rv"><div><h3>Banner web <span>·</span></h3><p>Banners horizontales para sitios web y portadas, vistos en pantalla.</p></div></div>
    <div class="bnshow rv" id="bnshow"><div class="sc-in" id="sc-bn"></div></div>
-   <div class="bn2 rv" id="bn2"></div>
   </div>
 
   <div class="cat" id="cat-im">
@@ -767,7 +773,7 @@ const BM={dq:{n:'Distribuciones del Quindío',h:'distribucionesdelquindio',l:'im
 const ST=[['story-1','dq'],['story-2','dq'],['story-3','dq'],['story-4','mp'],['story-5','mp']];
 const BN=[['banner-1','dq'],['banner-2','mp'],['banner-3','mp'],['banner-4','mw'],['banner-5','mw']];
 const IM=[['impreso-1','mw','Gala de San Silvestre · media página'],['impreso-2','mw','Gala de San Silvestre · cuarto de página'],['impreso-3','mw','Puente de Reyes · cuarto de página']];
-const PO=[['post-15','mw'],['post-18','ed'],['post-16','mw'],['post-19','ed'],['post-17','mw'],['post-20','ed'],['post-1','dq'],['post-2','dq'],['post-3','mp'],['post-4','mp'],['post-5','al'],['post-6','al'],['post-7','al'],['post-8','mp'],['post-9','mp'],['post-10','mp'],['post-11','mp'],['post-12','mp'],['post-13','mp'],['post-14','mp']];
+const PO=[['post-15','mw'],['post-14','mp'],['post-18','ed'],['post-2','dq'],['post-5','al'],['post-16','mw'],['post-8','mp'],['post-20','ed'],['post-1','dq'],['post-6','al'],['post-17','mw'],['post-11','mp'],['post-19','ed'],['post-7','al'],['post-12','mp'],['post-9','mp'],['post-13','mp'],['post-4','mp'],['post-3','mp'],['post-10','mp']];
 const RL=[['reel-1','dq'],['reel-2','al'],['reel-3','al'],['reel-4','al'],['reel-5','al'],['reel-6','al'],['reel-7','al'],['reel-8','mp'],['reel-9','dq'],['reel-10','dq'],['reel-11','dq'],['reel-12','al'],['reel-13','al'],['reel-14','al'],['reel-15','mp']];
 $('#n-st').textContent=ST.length;$('#n-bn').textContent=BN.length;$('#n-po').textContent=PO.length;$('#n-im').textContent=IM.length;$('#n-rl').textContent=RL.length;
 const IC={heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.4-7 10-7 10z"/></svg>',
@@ -791,28 +797,27 @@ $('#ft-st').innerHTML=`<div class="ph on"><div class="scr">${story('story-1','dq
 $('#mn-st').innerHTML=ST.slice(1).map(([f,k])=>`<button class="mini v916" type="button" data-src="pj/${f}.jpg" aria-label="Ver historia de ${BM[k].n}"><img src="pj/${f}.jpg" alt="" loading="lazy"><span class="tag">${BM[k].h}</span></button>`).join('');
 
 /* Banners: portátil + ventana + tarjeta */
-$('#sc-bn').innerHTML=`<div class="fl d1 lap" style="left:60px;top:150px"><div class="lid"><img src="pj/banner-1.jpg" alt="Banner web para Distribuciones del Quindío" loading="lazy"></div><div class="base"></div></div>
- <div class="fl d3" style="left:500px;top:40px;transform:rotate(-2deg)"><div class="win"><div class="wb"><i></i><i></i><i></i><u></u></div><img src="pj/banner-2.jpg" alt="Banner web para Mi Pago" loading="lazy"></div></div>
- <div class="fl d2" style="left:640px;top:350px;transform:rotate(3deg)"><div class="win" style="width:340px"><div class="wb"><i></i><i></i><i></i><u></u></div><img src="pj/banner-3.jpg" alt="Banner web para Mi Pago" loading="lazy"></div></div>`;
-const bnRO=new ResizeObserver(es=>es.forEach(e=>{const w=e.contentRect.width,h=e.contentRect.height;$('#sc-bn').style.setProperty('--sc',Math.min(w/1000,h/600,1.1));}));bnRO.observe($('#bnshow'));
+$('#sc-bn').innerHTML=(()=>{const im=i=>`<img src="pj/${BN[i][0]}.jpg" alt="Banner web para ${BM[BN[i][1]].n}" loading="lazy">`,at=i=>`type="button" data-src="pj/${BN[i][0]}.jpg" aria-label="Ver banner de ${BM[BN[i][1]].n} en grande"`;
+ const win=(i,c,d)=>`<div class="fl ${d} ${c}"><button class="win" ${at(i)}><span class="wb"><i></i><i></i><i></i><u></u></span>${im(i)}</button></div>`;
+ return win(1,'b2','d3')+win(3,'b4 w65','d2')+`<div class="fl d1 lap b1"><button ${at(0)}><span class="lid" style="display:block">${im(0)}</span><span class="base" style="display:block"></span></button></div>`+win(2,'b3','d2')+win(4,'b5 w65','d3');})();
+const bnRO=new ResizeObserver(es=>es.forEach(e=>{const w=e.contentRect.width,h=e.contentRect.height;const c=$('#sc-bn');c.style.setProperty('--sc',Math.min(w/c.offsetWidth,h/c.offsetHeight,1.1));}));bnRO.observe($('#bnshow'));
 
-$('#bn2').innerHTML=BN.slice(3).map(([f,k])=>`<button class="win" type="button" data-src="pj/${f}.jpg" aria-label="Ver banner de ${BM[k].n} en grande"><span class="wb"><i></i><i></i><i></i><u></u></span><img src="pj/${f}.jpg" alt="Banner web para ${BM[k].n}" loading="lazy"></button>`).join('');
 
 /* Impresos */
 $('#prn').innerHTML=IM.map(([f,k,t])=>`<figure><button type="button" data-src="pj/${f}.jpg" aria-label="Ver aviso impreso en grande: ${t}"><img src="pj/${f}.jpg" alt="Aviso impreso para ${BM[k].n}: ${t}" loading="lazy"></button><figcaption class="cap"><b>${BM[k].n}</b>${t}</figcaption></figure>`).join('');
 
-/* Posts: perfil de Mi Pago + los 6 más recientes */
+/* Posts: perfil de Mi Pago + 6 de marcas distintas, en tres columnas escalonadas */
 const feed=['post-8','post-9','post-3','post-11','post-12','post-4','post-13','post-14','post-10','post-9','post-8','post-11'];
 $('#ft-po').innerHTML=`<div class="ph"><div class="scr"><div class="prof"><div class="pt">‹ mipago.co<b>Seguir</b></div><div class="pi">${av('mp')}<div><strong>Mi Pago</strong><br>Corresponsal bancario · pagos y recargas</div></div><div class="pti"><i></i><i></i><i></i></div><div class="pg">${feed.map(f=>`<img src="pj/${f}.jpg" alt="" loading="lazy">`).join('')}</div></div>${sb.replace('color:#fff','')}</div></div>`;
 $('#ft-po .sbar').style.color='#111';$('#ft-po .sbar').style.textShadow='none';
-$('#mn-po').innerHTML=PO.slice(0,6).map(([f,k])=>`<button class="mini v11" type="button" data-src="pj/${f}.jpg" aria-label="Ver publicación de ${BM[k].n}"><img src="pj/${f}.jpg" alt="" loading="lazy"></button>`).join('');
+$('#mn-po').innerHTML=[[['post-5','al'],['post-15','mw']],[['post-18','ed'],['post-14','mp']],[['post-2','dq'],['post-16','mw']]].map(c=>`<div class="pcol">${c.map(([f,k])=>`<button class="mini ${k==='mw'||k==='ed'?'v11':'v45'}" type="button" data-src="pj/${f}.jpg" aria-label="Ver publicación de ${BM[k].n}"><img src="pj/${f}.jpg" alt="" loading="lazy"></button>`).join('')}</div>`).join('');
 
 /* Reels: celular reproduciendo + 6 pequeños de La Alemania */
 $('#ft-rl').innerHTML=`<div class="ph rl"><div class="scr"><video id="featReel" src="pj/reel-3.mp4" poster="pj/reel-3.jpg" muted loop playsinline preload="metadata" aria-label="Reel para La Alemania Chalet"></video>${rlUI('al')}<button class="snd" type="button" aria-label="Activar sonido">${IC.mute}</button></div></div>`;
 $('#mn-rl').innerHTML=['reel-2','reel-5','reel-12','reel-4','reel-13','reel-6'].map(f=>`<button class="mini v916" type="button" data-video="pj/${f}.mp4" aria-label="Reproducir reel de La Alemania Chalet"><img src="pj/${f}.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none"></video><span class="tag">${IC.play}Reels</span></button>`).join('');
 
 /* clic en miniaturas */
-document.querySelectorAll('#mn-st .mini,#mn-po .mini,#bn2 button,#prn button').forEach(b=>b.onclick=()=>openLB(b.dataset.src));
+document.querySelectorAll('#mn-st .mini,#mn-po .mini,#sc-bn button,#prn button').forEach(b=>b.onclick=()=>openLB(b.dataset.src));
 document.querySelectorAll('#mn-rl .mini').forEach(b=>{const v=b.querySelector('video');
  const on=()=>{if(!v.src)v.src=b.dataset.video;b.classList.add('playing');const p=v.play();if(p&&p.catch)p.catch(()=>{});};
  const off=()=>{b.classList.remove('playing');v.pause();};
