@@ -227,6 +227,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  <button class="hre" id="hre" type="button" aria-label="Ver el video de nuevo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg></button>
 </header>
 
+<!-- ============ MARCAS CON LAS QUE HE TRABAJADO ============ -->
+<style>
+#clientes{background:#f6f5f3;color:var(--k);padding:clamp(40px,5vw,64px) 0;overflow:hidden}
+#clientes .hd{padding:0 max(5vw,18px)}
+.mq{margin-top:26px;padding:10px 0 26px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mqt{display:flex;width:max-content;animation:mq 36s linear infinite}
+.mq:hover .mqt{animation-play-state:paused}
+.mqt ul{display:flex;list-style:none;margin:0;padding:0}
+.mqt li{flex:none;width:210px;height:124px;margin-right:20px;background:#fff;border-radius:20px;display:grid;place-items:center;padding:20px 26px;box-shadow:0 14px 26px -18px rgba(0,0,0,.35)}
+.mqt img{display:block;width:158px;height:84px;object-fit:contain}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(max-width:600px){.mqt{animation-duration:28s}.mqt li{width:156px;height:98px;margin-right:14px;padding:14px 18px}.mqt img{width:120px;height:70px}}
+@media(prefers-reduced-motion:reduce){.mq{overflow-x:auto}.mqt ul+ul{display:none}}
+</style>
+<section id="clientes">
+ <div class="hd"><div class="wrap"><p class="kicker rv">Marcas</p><h2 class="rv">Marcas con las que he trabajado</h2></div></div>
+ <div class="mq"><div class="mqt" id="mqt"></div></div>
+</section>
+
 <!-- ============ SOBRE MÍ ============ -->
 <style>
 .about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,80px);align-items:center}
@@ -494,7 +513,18 @@ dialog#plb .x{position:fixed;top:14px;right:14px;width:48px;height:48px;border-r
 .mini{position:relative;border-radius:18px;overflow:hidden;background:#111;box-shadow:0 26px 40px -22px rgba(0,0,0,.8);transition:transform .35s,box-shadow .35s;cursor:pointer;border:0;padding:0}
 .mini:hover{transform:translateY(-6px) scale(1.02)}
 .mini img,.mini video{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
-.mini.v916{aspect-ratio:9/16}.mini.v45{aspect-ratio:4/5}
+.mini.v916{aspect-ratio:9/16}.mini.v45{aspect-ratio:4/5}.mini.v11{aspect-ratio:1}
+/* banners e impresos recientes */
+.bn2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,36px);max-width:980px;margin:clamp(26px,4vw,48px) auto 30px}
+.bn2 .win{width:100%;border:0;padding:0;cursor:zoom-in;transition:transform .35s}
+.bn2 .win:hover,.prn button:hover{transform:translateY(-6px)}
+.bn2 .win img{aspect-ratio:6/5}
+.prn{display:grid;grid-template-columns:2fr 1fr 1fr;gap:clamp(14px,2vw,24px);margin-bottom:30px}
+.prn figure{margin:0;min-width:0}
+.prn button{display:block;width:100%;padding:0;border:0;background:#111;border-radius:6px;overflow:hidden;cursor:zoom-in;box-shadow:0 30px 50px -24px rgba(0,0,0,.85);transition:transform .35s}
+.prn img{display:block;width:100%;height:auto}
+@media(max-width:760px){.prn{grid-template-columns:1fr 1fr}.prn figure:first-child{grid-column:1/-1}}
+@media(max-width:560px){.bn2{grid-template-columns:1fr}}
 .mini video{position:absolute;inset:0;opacity:0;transition:opacity .3s}
 .mini.playing video{opacity:1}
 .mini .tag{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;align-items:center;color:#fff;font:600 11px Montserrat,sans-serif;text-shadow:0 1px 3px rgba(0,0,0,.7)}
@@ -516,14 +546,14 @@ dialog#plb .x{position:fixed;top:14px;right:14px;width:48px;height:48px;border-r
 .bnshow{position:relative;aspect-ratio:5/3;max-height:600px;margin:0 auto}
 .bnshow .sc-in{position:absolute;left:50%;top:50%;width:1000px;height:600px;transform:translate(-50%,-50%) scale(var(--sc,1))}
 @media(max-width:860px){.show,.show.rev{grid-template-columns:1fr}.show.rev .feat{order:0}.minis.c2{max-width:none}.feat .ph{width:240px}}
-@media(max-width:520px){.minis.c3{grid-template-columns:repeat(2,minmax(0,1fr))}.pjump{border-radius:22px;width:100%}.pjump a{flex:1 1 45%;justify-content:center;padding:0 8px;font-size:13px}}
+@media(max-width:520px){.minis.c3{grid-template-columns:repeat(2,minmax(0,1fr))}.pjump{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.pjump::-webkit-scrollbar{display:none}.pjump a{flex:none;padding:0 16px;font-size:14px}}
 </style>
 <section class="band" id="proyectos">
  <div class="wrap">
   <p class="kicker rv">Proyectos</p>
   <h2 class="rv">Mi trabajo, en su formato real</h2>
   <nav class="pjump" aria-label="Categorías de proyectos">
-   <a href="#cat-st">Historias <small id="n-st"></small></a><a href="#cat-bn">Banner web <small id="n-bn"></small></a><a href="#cat-po">Post de Instagram <small id="n-po"></small></a><a href="#cat-rl">Reels <small id="n-rl"></small></a>
+   <a href="#cat-st">Historias <small id="n-st"></small></a><a href="#cat-bn">Banner web <small id="n-bn"></small></a><a href="#cat-im">Impresos <small id="n-im"></small></a><a href="#cat-po">Post de Instagram <small id="n-po"></small></a><a href="#cat-rl">Reels <small id="n-rl"></small></a>
   </nav>
 
   <div class="cat" id="cat-st">
@@ -536,6 +566,12 @@ dialog#plb .x{position:fixed;top:14px;right:14px;width:48px;height:48px;border-r
   <div class="cat" id="cat-bn">
    <div class="cath rv"><div><h3>Banner web <span>·</span></h3><p>Banners horizontales para sitios web y portadas, vistos en pantalla.</p></div></div>
    <div class="bnshow rv" id="bnshow"><div class="sc-in" id="sc-bn"></div></div>
+   <div class="bn2 rv" id="bn2"></div>
+  </div>
+
+  <div class="cat" id="cat-im">
+   <div class="cath rv"><div><h3>Impresos <span>·</span></h3><p>Avisos para página impresa, preparados en CMYK y a la medida de cada página.</p></div></div>
+   <div class="prn rv" id="prn"></div>
   </div>
 
   <div class="cat" id="cat-po">
@@ -555,7 +591,7 @@ dialog#plb .x{position:fixed;top:14px;right:14px;width:48px;height:48px;border-r
  </div>
 </section>
 
-<!-- ============ REDES QUE GESTIONO ============ -->
+<!-- ============ REDES QUE HE GESTIONADO ============ -->
 <style>
 #redes{background:#f6f5f3;color:var(--k)}
 .rlead{max-width:62ch;font-size:clamp(17px,1.5vw,19px);margin:14px 0 0}
@@ -578,8 +614,8 @@ dialog#plb .x{position:fixed;top:14px;right:14px;width:48px;height:48px;border-r
 <section class="band" id="redes">
  <div class="wrap">
   <p class="kicker rv">Community manager</p>
-  <h2 class="rv">Redes sociales que gestiono</h2>
-  <p class="rlead rv">Manejo las cuentas de estas marcas de principio a fin: planeo el contenido, diseño las piezas, publico y creo sus campañas pagadas en Meta Ads.</p>
+  <h2 class="rv">Redes sociales que he gestionado</h2>
+  <p class="rlead rv">Manejé las cuentas de estas marcas de principio a fin: planeé el contenido, diseñé las piezas, publiqué y creé sus campañas pagadas en Meta Ads.</p>
   <div class="rgrid">
    <article class="rc rv"><div class="lg"><img src="img/logo-mipago-t.png" alt="Logo de Mi Pago"></div><h3>Mi Pago</h3><span class="hdl">@mipago.co</span><a class="ig-btn" href="https://www.instagram.com/mipago.co/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg> Ver perfil</a></article>
    <article class="rc rv"><div class="lg"><img src="img/logo6-t.png" alt="Logo de La Alemania Chalet"></div><h3>La Alemania Chalet</h3><span class="hdl">@chaletlaalemania</span><a class="ig-btn" href="https://www.instagram.com/chaletlaalemania/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg> Ver perfil</a></article>
@@ -710,7 +746,10 @@ const XP=[
  ['Dani.Odontología','Diseñador gráfico freelance','Diseño de piezas gráficas para redes sociales.','Freelance']];
 const $=s=>document.querySelector(s);
 
-/* marquesina */
+/* marquesina: marcas con las que he trabajado (derecha a izquierda) */
+{const CL=[['logo-mocawa','Hotel Mocawa Resort'],['logo-edeq','EDEQ'],['logo-mipago-t','Mi Pago'],['logo6-t','La Alemania Chalet'],['logo3-t','Distribuciones del Quindío'],['logo5','Wafull'],['logo1','MA Sport'],['logo2','TrendyAdd media'],['logo4','Creative Page']];
+const ul=h=>`<ul${h?' aria-hidden="true"':''}>${CL.map(([f,n])=>`<li><img src="img/${f}.png" alt="${h?'':n}"></li>`).join('')}</ul>`;
+$('#mqt').innerHTML=ul(0)+ul(1);}
 
 
 /* marcas */
@@ -724,12 +763,13 @@ $('#brands').innerHTML=BR.map(([f,n])=>`<figure class="brand rv" style="margin:0
 $('#tl').innerHTML=XP.map(x=>`<li><h3>${x[0]}<span class="d">${x[3]}</span></h3><p class="r">${x[1]}</p><p>${x[2]}</p></li>`).join('');
 
 /* ===== Proyectos en cascada ===== */
-const BM={dq:{n:'Distribuciones del Quindío',h:'distribucionesdelquindio',l:'img/logo3-t.png'},mp:{n:'Mi Pago',h:'mipago.co',l:'img/logo-mipago-t.png'},al:{n:'La Alemania Chalet',h:'chaletlaalemania',l:'img/logo6-t.png'}};
+const BM={dq:{n:'Distribuciones del Quindío',h:'distribucionesdelquindio',l:'img/logo3-t.png'},mp:{n:'Mi Pago',h:'mipago.co',l:'img/logo-mipago-t.png'},al:{n:'La Alemania Chalet',h:'chaletlaalemania',l:'img/logo6-t.png'},mw:{n:'Hotel Mocawa Resort',h:'Hotel Mocawa Resort',l:'img/logo-mocawa.png'},ed:{n:'EDEQ',h:'EDEQ',l:'img/logo-edeq.png'}};
 const ST=[['story-1','dq'],['story-2','dq'],['story-3','dq'],['story-4','mp'],['story-5','mp']];
-const BN=[['banner-1','dq'],['banner-2','mp'],['banner-3','mp']];
-const PO=[['post-1','dq'],['post-2','dq'],['post-3','mp'],['post-4','mp'],['post-5','al'],['post-6','al'],['post-7','al'],['post-8','mp'],['post-9','mp'],['post-10','mp'],['post-11','mp'],['post-12','mp'],['post-13','mp'],['post-14','mp']];
+const BN=[['banner-1','dq'],['banner-2','mp'],['banner-3','mp'],['banner-4','mw'],['banner-5','mw']];
+const IM=[['impreso-1','mw','Gala de San Silvestre · media página'],['impreso-2','mw','Gala de San Silvestre · cuarto de página'],['impreso-3','mw','Puente de Reyes · cuarto de página']];
+const PO=[['post-15','mw'],['post-18','ed'],['post-16','mw'],['post-19','ed'],['post-17','mw'],['post-20','ed'],['post-1','dq'],['post-2','dq'],['post-3','mp'],['post-4','mp'],['post-5','al'],['post-6','al'],['post-7','al'],['post-8','mp'],['post-9','mp'],['post-10','mp'],['post-11','mp'],['post-12','mp'],['post-13','mp'],['post-14','mp']];
 const RL=[['reel-1','dq'],['reel-2','al'],['reel-3','al'],['reel-4','al'],['reel-5','al'],['reel-6','al'],['reel-7','al'],['reel-8','mp'],['reel-9','dq'],['reel-10','dq'],['reel-11','dq'],['reel-12','al'],['reel-13','al'],['reel-14','al'],['reel-15','mp']];
-$('#n-st').textContent=ST.length;$('#n-bn').textContent=BN.length;$('#n-po').textContent=PO.length;$('#n-rl').textContent=RL.length;
+$('#n-st').textContent=ST.length;$('#n-bn').textContent=BN.length;$('#n-po').textContent=PO.length;$('#n-im').textContent=IM.length;$('#n-rl').textContent=RL.length;
 const IC={heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.4-7 10-7 10z"/></svg>',
  send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M22 3 2 10l8 3 3 8z"/><path d="m10 13 5-5"/></svg>',
  com:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4.5A8 8 0 1 1 21 12z"/></svg>',
@@ -756,18 +796,23 @@ $('#sc-bn').innerHTML=`<div class="fl d1 lap" style="left:60px;top:150px"><div c
  <div class="fl d2" style="left:640px;top:350px;transform:rotate(3deg)"><div class="win" style="width:340px"><div class="wb"><i></i><i></i><i></i><u></u></div><img src="pj/banner-3.jpg" alt="Banner web para Mi Pago" loading="lazy"></div></div>`;
 const bnRO=new ResizeObserver(es=>es.forEach(e=>{const w=e.contentRect.width,h=e.contentRect.height;$('#sc-bn').style.setProperty('--sc',Math.min(w/1000,h/600,1.1));}));bnRO.observe($('#bnshow'));
 
-/* Posts: perfil de Mi Pago + 6 seleccionados (misma línea visual) */
+$('#bn2').innerHTML=BN.slice(3).map(([f,k])=>`<button class="win" type="button" data-src="pj/${f}.jpg" aria-label="Ver banner de ${BM[k].n} en grande"><span class="wb"><i></i><i></i><i></i><u></u></span><img src="pj/${f}.jpg" alt="Banner web para ${BM[k].n}" loading="lazy"></button>`).join('');
+
+/* Impresos */
+$('#prn').innerHTML=IM.map(([f,k,t])=>`<figure><button type="button" data-src="pj/${f}.jpg" aria-label="Ver aviso impreso en grande: ${t}"><img src="pj/${f}.jpg" alt="Aviso impreso para ${BM[k].n}: ${t}" loading="lazy"></button><figcaption class="cap"><b>${BM[k].n}</b>${t}</figcaption></figure>`).join('');
+
+/* Posts: perfil de Mi Pago + los 6 más recientes */
 const feed=['post-8','post-9','post-3','post-11','post-12','post-4','post-13','post-14','post-10','post-9','post-8','post-11'];
 $('#ft-po').innerHTML=`<div class="ph"><div class="scr"><div class="prof"><div class="pt">‹ mipago.co<b>Seguir</b></div><div class="pi">${av('mp')}<div><strong>Mi Pago</strong><br>Corresponsal bancario · pagos y recargas</div></div><div class="pti"><i></i><i></i><i></i></div><div class="pg">${feed.map(f=>`<img src="pj/${f}.jpg" alt="" loading="lazy">`).join('')}</div></div>${sb.replace('color:#fff','')}</div></div>`;
 $('#ft-po .sbar').style.color='#111';$('#ft-po .sbar').style.textShadow='none';
-$('#mn-po').innerHTML=['post-8','post-11','post-12','post-9','post-13','post-14'].map(f=>`<button class="mini v45" type="button" data-src="pj/${f}.jpg" aria-label="Ver publicación de Mi Pago"><img src="pj/${f}.jpg" alt="" loading="lazy"></button>`).join('');
+$('#mn-po').innerHTML=PO.slice(0,6).map(([f,k])=>`<button class="mini v11" type="button" data-src="pj/${f}.jpg" aria-label="Ver publicación de ${BM[k].n}"><img src="pj/${f}.jpg" alt="" loading="lazy"></button>`).join('');
 
 /* Reels: celular reproduciendo + 6 pequeños de La Alemania */
 $('#ft-rl').innerHTML=`<div class="ph rl"><div class="scr"><video id="featReel" src="pj/reel-3.mp4" poster="pj/reel-3.jpg" muted loop playsinline preload="metadata" aria-label="Reel para La Alemania Chalet"></video>${rlUI('al')}<button class="snd" type="button" aria-label="Activar sonido">${IC.mute}</button></div></div>`;
 $('#mn-rl').innerHTML=['reel-2','reel-5','reel-12','reel-4','reel-13','reel-6'].map(f=>`<button class="mini v916" type="button" data-video="pj/${f}.mp4" aria-label="Reproducir reel de La Alemania Chalet"><img src="pj/${f}.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none"></video><span class="tag">${IC.play}Reels</span></button>`).join('');
 
 /* clic en miniaturas */
-document.querySelectorAll('#mn-st .mini,#mn-po .mini').forEach(b=>b.onclick=()=>openLB(b.dataset.src));
+document.querySelectorAll('#mn-st .mini,#mn-po .mini,#bn2 button,#prn button').forEach(b=>b.onclick=()=>openLB(b.dataset.src));
 document.querySelectorAll('#mn-rl .mini').forEach(b=>{const v=b.querySelector('video');
  const on=()=>{if(!v.src)v.src=b.dataset.video;b.classList.add('playing');const p=v.play();if(p&&p.catch)p.catch(()=>{});};
  const off=()=>{b.classList.remove('playing');v.pause();};
@@ -788,7 +833,7 @@ document.querySelectorAll('#rail-st .ph').forEach(p=>pio.observe(p));
 const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){const p=v.play();if(p&&p.catch)p.catch(()=>{});}else v.pause();}),{threshold:.6});
 document.querySelectorAll('#rail-rl video').forEach(v=>vio.observe(v));
 document.querySelectorAll('#rail-rl .scr').forEach(s=>{const v=s.querySelector('video'),b=s.querySelector('.snd');s.addEventListener('click',()=>{const m=!v.muted;document.querySelectorAll('#rail-rl video').forEach(x=>{x.muted=true;x.parentElement.querySelector('.snd').innerHTML=IC.mute;});v.muted=m;if(!m){const p=v.play();if(p&&p.catch)p.catch(()=>{});}b.innerHTML=v.muted?IC.mute:IC.vol;});});
-const pfs=[['all','Todas'],['dq','Distribuciones del Quindío'],['mp','Mi Pago'],['al','La Alemania Chalet']];let pcur='all';
+const pfs=[['all','Todas'],['mw','Hotel Mocawa Resort'],['ed','EDEQ'],['dq','Distribuciones del Quindío'],['mp','Mi Pago'],['al','La Alemania Chalet']];let pcur='all';
 $('#pf').innerHTML=pfs.map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===pcur}">${n}</button>`).join('');
 function posts(){$('#pgrid').innerHTML=PO.filter(p=>pcur==='all'||p[1]===pcur).map(([f,k])=>`<article class="igc"><header>${av(k)}<span class="nm">${BM[k].h}</span><i>•••</i></header><button class="im" type="button" data-src="pj/${f}.jpg" aria-label="Ver publicación de ${BM[k].n} en grande"><img src="pj/${f}.jpg" alt="Publicación de Instagram para ${BM[k].n}" loading="lazy"></button><div class="act">${IC.heart}${IC.com}${IC.send}<span class="bm">${IC.bm}</span></div></article>`).join('');}
 posts();
@@ -798,7 +843,7 @@ document.querySelectorAll('.vm').forEach(b=>b.onclick=()=>{const m=document.getE
  if(!open)m.querySelectorAll('video').forEach(v=>v.pause());else m.querySelectorAll('video').forEach(v=>{vio.unobserve(v);vio.observe(v);});});
 /* accesos de categoría: resaltar la visible */
 const jl=[...document.querySelectorAll('.pjump a')];
-const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)jl.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}),{rootMargin:'-40% 0px -55% 0px'});
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)jl.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on)a.parentElement.scrollTo({left:a.offsetLeft-60,behavior:'smooth'});});}),{rootMargin:'-40% 0px -55% 0px'});
 document.querySelectorAll('.cat').forEach(c=>cio.observe(c));
 
 
