@@ -515,6 +515,7 @@ dialog#plb .x{position:fixed;top:14px;right:14px;width:48px;height:48px;border-r
 .mini img,.mini video{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 .mini.v916{aspect-ratio:9/16}.mini.v45{aspect-ratio:4/5}.mini.v11{aspect-ratio:1}
 /* posts en columnas escalonadas */
+#mn-po{align-items:center}
 .pcol{display:grid;gap:16px;align-content:start;min-width:0}
 @media(max-width:520px){#mn-po{align-items:center}#mn-po .pcol{display:contents}#mn-po .v45{order:-1}}
 /* impresos */
@@ -810,7 +811,7 @@ $('#prn').innerHTML=IM.map(([f,k,t])=>`<figure><button type="button" data-src="p
 const feed=['post-8','post-9','post-3','post-11','post-12','post-4','post-13','post-14','post-10','post-9','post-8','post-11'];
 $('#ft-po').innerHTML=`<div class="ph"><div class="scr"><div class="prof"><div class="pt">‹ mipago.co<b>Seguir</b></div><div class="pi">${av('mp')}<div><strong>Mi Pago</strong><br>Corresponsal bancario · pagos y recargas</div></div><div class="pti"><i></i><i></i><i></i></div><div class="pg">${feed.map(f=>`<img src="pj/${f}.jpg" alt="" loading="lazy">`).join('')}</div></div>${sb.replace('color:#fff','')}</div></div>`;
 $('#ft-po .sbar').style.color='#111';$('#ft-po .sbar').style.textShadow='none';
-$('#mn-po').innerHTML=[[['post-5','al'],['post-15','mw']],[['post-18','ed'],['post-14','mp']],[['post-2','dq'],['post-16','mw']]].map(c=>`<div class="pcol">${c.map(([f,k])=>`<button class="mini ${k==='mw'||k==='ed'?'v11':'v45'}" type="button" data-src="pj/${f}.jpg" aria-label="Ver publicación de ${BM[k].n}"><img src="pj/${f}.jpg" alt="" loading="lazy"></button>`).join('')}</div>`).join('');
+$('#mn-po').innerHTML=[[['post-7','al'],['post-15','mw']],[['post-18','ed'],['post-12','mp']],[['post-2','dq'],['post-16','mw']]].map(c=>`<div class="pcol">${c.map(([f,k])=>`<button class="mini ${k==='mp'||k==='dq'?'v45':'v11'}" type="button" data-src="pj/${f}.jpg" aria-label="Ver publicación de ${BM[k].n}"><img src="pj/${f}.jpg" alt="" loading="lazy"></button>`).join('')}</div>`).join('');
 
 /* Reels: celular reproduciendo + 6 pequeños de La Alemania */
 $('#ft-rl').innerHTML=`<div class="ph rl"><div class="scr"><video id="featReel" src="pj/reel-3.mp4" poster="pj/reel-3.jpg" muted loop playsinline preload="metadata" aria-label="Reel para La Alemania Chalet"></video>${rlUI('al')}<button class="snd" type="button" aria-label="Activar sonido">${IC.mute}</button></div></div>`;
